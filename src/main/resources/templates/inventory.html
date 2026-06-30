@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+<head>
+    <title>Movimentações - Repair All</title>
+</head>
+<body>
+    <main layout:fragment="content">
+        
+        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+            <div class="mb-6 border-b border-slate-100 pb-4">
+                <h3 class="text-xl font-bold text-slate-800">Registrar Movimentação</h3>
+                <p class="text-sm text-slate-500">Dê entrada em compras ou registre a saída de peças para OS.</p>
+            </div>
+
+            <form action="/inventory/movement" method="POST" class="space-y-5">
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Produto</label>
+                    <select name="productId" required class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white">
+                        <option value="" disabled selected>Selecione um produto cadastrado...</option>
+                        <option th:each="p : ${products}" th:value="${p.id()}" th:text="${p.sku()} + ' - ' + ${p.name()}"></option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Tipo de Movimento</label>
+                        <select name="type" required class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white">
+                            <optgroup label="Entradas">
+                                <option value="PURCHASE_ENTRY">Entrada por Compra</option>
+                                <option value="RETURN_ENTRY">Devolução de Cliente</option>
+                            </optgroup>
+                            <optgroup label="Saídas">
+                                <option value="SERVICE_ORDER_OUTPUT">Saída para Ordem de Serviço</option>
+                                <option value="DAMAGE_ISSUE">Saída por Avaria</option>
+                                <option value="LOSS_ISSUE">Saída por Perda</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Quantidade</label>
+                        <input type="number" name="quantity" min="1" required class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Observação / Nº da OS (Opcional)</label>
+                    <input type="text" name="note" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Ex: Utilizado na OS #10442">
+                </div>
+
+                <div class="pt-4 flex justify-end">
+                    <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-8 rounded-lg shadow-md transition-colors w-full md:w-auto">
+                        Confirmar Lançamento
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+    </main>
+</body>
+</html>

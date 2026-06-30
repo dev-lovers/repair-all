@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Dashboard - Repair All</title>
+</head>
+
+<body>
+    <main layout:fragment="content">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-emerald-500">
+                <p class="text-sm font-medium text-slate-500 mb-1">Total de Produtos</p>
+                <h3 class="text-3xl font-bold text-slate-800" th:text="${totalProducts}">0</h3>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        🧠 Previsão Inteligente de Reposição
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Baseado no histórico de saídas (Regressão Linear)</p>
+                </div>
+
+                <button hx-post="/ui/forecast/calculate" hx-target="#container-tabela-previsoes" hx-swap="innerHTML"
+                    class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition-colors flex items-center gap-2">
+                    <span>Executar Novo Cálculo</span>
+                </button>
+            </div>
+
+            <div id="container-tabela-previsoes" class="p-0">
+                <div th:fragment="forecastTable">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-sm">
+                                <th class="py-3 px-6 font-semibold">SKU / Produto</th>
+                                <th class="py-3 px-6 font-semibold">Data Alvo</th>
+                                <th class="py-3 px-6 font-semibold text-center">Reposição Sugerida</th>
+                                <th class="py-3 px-6 font-semibold text-right">Confiança</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr th:if="${#lists.isEmpty(forecasts)}">
+                                <td colspan="4" class="py-8 text-center text-slate-400">
+                                    Nenhuma previsão gerada. Clique no botão acima para iniciar a análise.
+                                </td>
+                            </tr>
+                            <tr th:each="f : ${forecasts}" class="hover:bg-slate-50 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="font-medium text-slate-800" th:text="${f.productName()}">Pastilha de
+                                        Freio</div>
+                                    <div class="text-xs text-slate-500" th:text="${f.productSku()}">SKU-123</div>
+                                </td>
+                                <td class="py-4 px-6 text-slate-600" th:text="${f.targetDate()}">2026-08-01</td>
+                                <td class="py-4 px-6 text-center">
+                                    <span
+                                        class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-orange-100 text-orange-700"
+                                        th:text="${f.forecastedQuantity()} + ' un'">
+                                        40 un
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6 text-right font-medium"
+                                    th:classappend="${f.confidenceLevel() >= 0.70 ? 'text-emerald-600' : 'text-amber-500'}"
+                                    th:text="${#numbers.formatPercent(f.confidenceLevel(), 1, 0)}">
+                                    75%
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

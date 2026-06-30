@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair All - Sistema de Gestão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+
+<body class="bg-slate-100 font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-xl">
+        <div class="p-6 border-b border-slate-700 flex items-center gap-3">
+            <img th:src="@{/images/logo.png}" alt="Repair All Logo" class="h-8 w-8 rounded bg-white p-1"
+                onerror="this.style.display='none'">
+            <h1 class="text-xl font-bold text-orange-500 tracking-wide">Repair All</h1>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="/" class="block px-4 py-3 bg-slate-800 rounded-lg text-orange-400 font-medium transition">📊
+                Dashboard & IA</a>
+            <a href="/products" class="block px-4 py-3 hover:bg-slate-800 rounded-lg text-slate-300 transition">📦
+                Produtos</a>
+            <a href="/inventory" class="block px-4 py-3 hover:bg-slate-800 rounded-lg text-slate-300 transition">🔄
+                Movimentações</a>
+        </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col w-full h-full">
+        <header class="bg-white shadow-sm h-16 flex items-center justify-between px-8 z-10">
+            <h2 class="text-lg font-semibold text-slate-700" th:text="${pageTitle ?: 'Visão Geral'}">Visão Geral</h2>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-slate-500">Logado como <strong class="text-slate-800">Admin</strong></span>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-8" layout:fragment="content">
+        </main>
+    </div>
+
+</body>
+
+</html>
